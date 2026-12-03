@@ -55,17 +55,17 @@ Uma tabela única com `email_cliente`, `nome_cliente`, `pedido`, `jogo` e `preco
 
 ## Executar no PostgreSQL
 
-Use PostgreSQL 16 ou compatível. A partir do diretório `sql`, execute os arquivos nesta ordem usando um usuário administrador do banco:
+Use PostgreSQL 19.0 conforme informado pelo usuário. O banco `entregavel` já foi criado no DBeaver. Conecte-se a ele e execute os arquivos nesta ordem usando um usuário administrador:
 
 ```sh
 psql -v ON_ERROR_STOP=1 -d postgres -f 01_ddl.sql
-psql -v ON_ERROR_STOP=1 -d gameshelf -f 02_dml.sql
-psql -v ON_ERROR_STOP=1 -d gameshelf -f 03_indexes.sql
-psql -v ON_ERROR_STOP=1 -d gameshelf -f 04_security.sql
-psql -v ON_ERROR_STOP=1 -d gameshelf -f 05_transactions.sql
+psql -v ON_ERROR_STOP=1 -d entregavel -f 02_dml.sql
+psql -v ON_ERROR_STOP=1 -d entregavel -f 03_indexes.sql
+psql -v ON_ERROR_STOP=1 -d entregavel -f 04_security.sql
+psql -v ON_ERROR_STOP=1 -d entregavel -f 05_transactions.sql
 ```
 
-O primeiro script cria o banco `gameshelf` e as tabelas. Os dados de teste incluem pelo menos cinco registros nas tabelas principais. O script de segurança cria os papéis `gameshelf_admin` e `gameshelf_analyst` como `NOLOGIN` e usa `SET ROLE` para demonstrar privilégios sem gravar senhas no repositório. Para login real, um administrador pode criar usuários locais e associá-los a esses papéis fora dos scripts versionados.
+O primeiro script cria o banco `entregavel` e as tabelas. Os dados de teste incluem pelo menos cinco registros nas tabelas principais. O script de segurança cria os papéis `entregavel_admin` e `entregavel_analyst` como `NOLOGIN` e usa `SET ROLE` para demonstrar privilégios sem gravar senhas no repositório. Para login real, um administrador pode criar usuários locais e associá-los a esses papéis fora dos scripts versionados.
 
 ## Índices e plano de consulta
 
@@ -75,7 +75,7 @@ O script `03_indexes.sql` cria índices para e-mail, categoria/título e pedidos
 
 ## Segurança e permissões
 
-`gameshelf_admin` recebe leitura, escrita e exclusão nas tabelas. `gameshelf_analyst` recebe somente `SELECT`. O final de `04_security.sql` tenta executar um `DELETE` como analista. Essa instrução deve falhar com erro de permissão negada, por isso o arquivo é executado separado dos demais, sem `ON_ERROR_STOP`.
+`entregavel_admin` recebe leitura, escrita e exclusão nas tabelas. `entregavel_analyst` recebe somente `SELECT`. O final de `04_security.sql` tenta executar um `DELETE` como analista. Essa instrução deve falhar com erro de permissão negada, por isso o arquivo é executado separado dos demais, sem `ON_ERROR_STOP`.
 
 O princípio do menor privilégio limita o impacto de erros e acessos indevidos. Em produção, credenciais devem ser criadas e armazenadas fora do repositório, e a aplicação deve usar um usuário próprio com permissões mínimas.
 
