@@ -55,7 +55,7 @@ Uma tabela única com `email_cliente`, `nome_cliente`, `pedido`, `jogo` e `preco
 
 ## Executar no PostgreSQL
 
-Use PostgreSQL 19.0 conforme informado pelo usuário. O banco `entregavel` já foi criado no DBeaver. Conecte-se a ele e execute os arquivos nesta ordem usando um usuário administrador:
+Use PostgreSQL 18.6 (versão verificada no ambiente local). O banco `entregavel` já foi criado no DBeaver. Conecte-se a ele e execute os arquivos nesta ordem usando um usuário administrador:
 
 ```sh
 psql -v ON_ERROR_STOP=1 -d postgres -f 01_ddl.sql
