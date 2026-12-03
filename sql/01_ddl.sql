@@ -1,6 +1,4 @@
--- Executar conectado ao banco postgres com um usuário administrador.
-CREATE DATABASE gameshelf;
-\connect gameshelf
+-- Executar conectado ao banco entregavel com um usuário administrador.
 
 CREATE TABLE cliente (
     id_cliente bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
