@@ -96,3 +96,30 @@ A normalização reduz repetição e evita anomalias de inserção, atualizaçã
 - `sql/05_transactions.sql` — pedido confirmado e rollback demonstrativo.
 
 **Apresentação individual:** explicar o MER, a tabela associativa, normalização, índices, menor privilégio e a atomicidade da transação.
+
+## API Spring Boot
+
+O backend usa Spring Boot, Spring Web, Spring Data JPA, Bean Validation, PostgreSQL Driver e springdoc-openapi para documentar o Swagger. O mapeamento cobre `cliente`, `categoria`, `jogo`, `pedido` e `item_pedido`. O schema precisa estar criado antes de iniciar a API; `ddl-auto=validate` verifica o mapeamento sem alterar as tabelas.
+
+### Executar
+
+1. Execute os scripts SQL no banco `entregavel` conforme as instruções acima.
+2. Use Java 21 e Maven. Configure a conexão (ou ajuste os valores padrão em `src/main/resources/application.properties`):
+
+```sh
+export DB_URL=jdbc:postgresql://localhost:5432/entregavel
+export DB_USER=postgres
+export DB_PASSWORD=sua_senha
+mvn spring-boot:run
+```
+
+3. Abra o Swagger em `http://localhost:8080/swagger-ui.html` (especificação JSON: `/v3/api-docs`).
+
+### Endpoints
+
+- `/api/clientes` — listar, consultar por ID e cadastrar clientes.
+- `/api/categorias` — listar e cadastrar categorias.
+- `/api/jogos` — listar jogos ativos, filtrar por categoria, consultar por ID e cadastrar.
+- `/api/pedidos` — listar, consultar por ID e criar pedido com itens. O pedido e os itens são salvos na mesma transação, e cada item guarda uma cópia do preço atual.
+
+Credenciais não devem ser versionadas. O arquivo `.env.example` mostra as variáveis necessárias; copie e ajuste para seu ambiente.
