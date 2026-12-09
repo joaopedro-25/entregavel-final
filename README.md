@@ -94,6 +94,7 @@ A normalização reduz repetição e evita anomalias de inserção, atualizaçã
 - `sql/03_indexes.sql` — índices e consulta com `EXPLAIN`.
 - `sql/04_security.sql` — papéis e teste de permissão negada.
 - `sql/05_transactions.sql` — pedido confirmado e rollback demonstrativo.
+- `sql/06_add_requested_games.sql` — acrescenta categorias e jogos solicitados sem recriar as tabelas.
 
 **Apresentação individual:** explicar o MER, a tabela associativa, normalização, índices, menor privilégio e a atomicidade da transação.
 
@@ -118,8 +119,16 @@ mvn spring-boot:run
 ### Endpoints
 
 - `/api/clientes` — listar, consultar por ID e cadastrar clientes.
+- `/api/auth/cadastro` — cria uma conta de cliente com e-mail e senha armazenada em hash BCrypt; exige senha com 8 a 72 caracteres.
+- `/api/auth/login` — valida e-mail e senha e retorna o ID/e-mail da conta.
 - `/api/categorias` — listar e cadastrar categorias.
-- `/api/jogos` — listar jogos ativos, filtrar por categoria, consultar por ID e cadastrar.
+- `/api/jogos` — listar jogos ativos, filtrar por categoria (`?categoriaId=...`), consultar por ID, cadastrar e atualizar. `DELETE /api/jogos/{id}` desativa o jogo para preservar itens de pedidos já existentes.
 - `/api/pedidos` — listar, consultar por ID e criar pedido com itens. O pedido e os itens são salvos na mesma transação, e cada item guarda uma cópia do preço atual.
+
+O catálogo segue a separação controller → service → repository. A vitrine React consulta `GET /api/jogos` e `GET /api/categorias` em `http://localhost:8080`; o backend permite CORS para origens locais em `localhost`. O indicador da página informa quando a API não responde. Swagger: `http://localhost:8080/swagger-ui.html`.
+
+Para contas em bancos já criados, execute `sql/07_cliente_senha.sql` antes de iniciar a versão atualizada. Cadastros novos usam BCrypt; clientes antigos sem hash devem criar uma conta nova para usar o login. O cadastro simples usa o trecho do e-mail antes de `@` como nome inicial.
+
+Os preços da massa de demonstração são valores ilustrativos, não preços oficiais de loja. `sql/06_add_requested_games.sql` pode ser executado no banco existente para incluir Half-Life 2, Grand Theft Auto VI, Minecraft, DOOM (2016), Duke Nukem Forever e Batman: Arkham City.
 
 Credenciais não devem ser versionadas. O arquivo `.env.example` mostra as variáveis necessárias; copie e ajuste para seu ambiente.

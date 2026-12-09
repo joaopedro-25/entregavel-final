@@ -4,6 +4,7 @@ CREATE TABLE cliente (
     id_cliente bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nome varchar(120) NOT NULL,
     email varchar(254) NOT NULL UNIQUE,
+    senha_hash varchar(60),
     criado_em timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT cliente_email_formato CHECK (position('@' IN email) > 1)
 );
